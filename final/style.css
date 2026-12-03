@@ -1,0 +1,561 @@
+/* ==========================================================
+   MEMORY DIAL
+   Built on the Design System Template theme.
+   Mobile-first: base styles target ~400px, then a
+   min-width media query scales up to ~1200px.
+   ========================================================== */
+
+:root {
+    /* Color Palette - 5 Core Colors */
+    --color-primary: #235789;     /* BLUE - Main Brand Color */
+    --color-secondary: #fcba03;   /* YELLOW - Complementary Action Color */
+    --color-accent: #C1292E;      /* RED - Highlight / Warning Color */
+    --color-neutral: #161825;     /* DARK CHARCOAL - Neutral Text and Background */
+    --color-highlight: #6b04d1;   /* PURPLE - Accent / Attention Color */
+
+    /* Derived Colors for Flexibility */
+    --color-background: color-mix(in srgb, var(--color-neutral) 10%, white);
+    --color-text-dark: var(--color-neutral);
+    --color-text-light: white;
+
+    /* Typography */
+    --font-primary: 'Barrio', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-secondary: 'Ubuntu', sans-serif;
+
+    /* Spacing System */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 4rem;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-secondary);
+    line-height: 1.6;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    padding: var(--spacing-sm);            /* small on mobile, grows on desktop */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3 {
+    font-family: var(--font-primary);
+    font-weight: 400;
+}
+
+h1 {
+    font-size: 1.5rem;            /* small enough that "Memory" fits its column at 400px */
+    line-height: 1;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.title-break {
+    display: block;               /* "MEMORY / DIAL" stacked like the sketch */
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-accent);
+}
+
+.label-text {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-text-dark) 80%, transparent);
+    margin-bottom: 0.25rem;
+}
+
+/* ==========================================================
+   HEADER  (area code | title | phone number)
+   ========================================================== */
+.site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 1.25fr);
+    grid-template-areas:
+        "area title phone"
+        "instructions instructions instructions";
+    gap: var(--spacing-xs);
+    align-items: start;
+    margin-bottom: var(--spacing-sm);
+}
+
+.area-code       { grid-area: area; }
+.title-block     { grid-area: title; align-self: center; }
+.phone-display   { grid-area: phone; }
+.instructions    { grid-area: instructions; }
+
+/* ---------- Area code input ---------- */
+.area-code-field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.35rem 0.25rem;
+    background-color: white;
+    border: 2px solid var(--color-neutral);
+    border-radius: var(--radius-sm);
+}
+
+.paren {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: 300;
+}
+
+.area-code-input {
+    width: 3.2ch;
+    min-width: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-align: center;
+    color: var(--color-primary);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--color-neutral);
+    outline: none;
+    /* Width grows with letter-spacing, so keep it comfortable */
+    width: 4.2ch;
+}
+
+.area-code-input::placeholder {
+    color: color-mix(in srgb, var(--color-neutral) 35%, transparent);
+}
+
+.area-code-field:focus-within {
+    border-color: var(--color-highlight);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-highlight) 30%, transparent);
+}
+
+/* ---------- Phone number display ---------- */
+.phone-output {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.25rem;
+    min-height: 2.6rem;
+    background-color: white;
+    border: 2px solid var(--color-neutral);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.hash {
+    font-family: var(--font-primary);
+    color: var(--color-accent);
+    font-size: 1.3rem;
+    line-height: 1;
+    margin-right: 0.1rem;
+}
+
+.digit-slot {
+    display: inline-block;
+    width: 0.9em;
+    min-height: 1.3em;
+    text-align: center;
+    line-height: 1.3;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-neutral);
+}
+
+.dash {
+    align-self: center;
+    line-height: 1;
+}
+
+/* ---------- Instructions ---------- */
+.instructions {
+    padding: var(--spacing-sm);
+    background-color: white;
+    border-left: 6px solid var(--color-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.instructions ol {
+    padding-left: 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.instructions li + li {
+    margin-top: 0.2rem;
+}
+
+/* ==========================================================
+   GAME AREA  (card board + equation)
+   ========================================================== */
+.game {
+    display: flex;
+    flex-direction: column;          /* mobile: cards above, equation below */
+    gap: var(--spacing-md);
+}
+
+/* ---------- Card board: 4 columns x 3 rows ---------- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-xs);
+}
+
+.card {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    perspective: 600px;
+    font: inherit;
+    border-radius: var(--radius-md);
+}
+
+.card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--color-neutral);
+    border-radius: var(--radius-md);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Face-down side */
+.card-front {
+    background-color: var(--color-primary);
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0 8px,
+        color-mix(in srgb, white 12%, transparent) 8px 10px
+    );
+    transition: background-color 0.3s ease;
+}
+
+/* Face-up side (the number) */
+.card-back {
+    transform: rotateY(180deg);
+    background-color: white;
+    color: var(--color-primary);
+    font-family: var(--font-primary);
+    font-size: 2.25rem;
+    line-height: 1;
+}
+
+/* Hover / focus feedback */
+.card:hover .card-front {
+    background-color: color-mix(in srgb, var(--color-primary) 80%, black);
+    border-color: var(--color-secondary);
+}
+
+.card:focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 3px;
+}
+
+.card:active .card-inner {
+    transform: scale(0.95);
+}
+
+/* STATE: flipped (add this class when the card is clicked) */
+.card.is-flipped .card-inner,
+.card.is-matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.is-flipped:active .card-inner,
+.card.is-matched:active .card-inner {
+    transform: rotateY(180deg) scale(0.95);
+}
+
+/* STATE: matched (card stays face up once it completed a digit) */
+.card.is-matched .card-back {
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+}
+
+.card.is-matched {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ---------- Equation: card 1 + card 2 = sum ---------- */
+.equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.equation-inputs {
+    display: flex;
+    flex-direction: column;          /* card 1 stacked over card 2 (like the sketch) */
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.equation-slot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 7.5rem;
+    padding: 0.35rem 0.75rem;
+    background-color: white;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+.equation-slot .label-text {
+    margin: 0;
+    flex: 1;
+    color: var(--color-primary);
+}
+
+.slot-value {
+    min-width: 1.5ch;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-accent);
+}
+
+.operator {
+    font-family: var(--font-primary);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-neutral);
+}
+
+.sum-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    background-color: white;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: 2.5rem;
+    color: var(--color-accent);
+}
+
+/* STATE: when the sum is correct / incorrect (toggle with JS later) */
+.sum-box.is-correct {
+    background-color: var(--color-secondary);
+    border-color: var(--color-neutral);
+    color: var(--color-text-dark);
+}
+
+.sum-box.is-wrong {
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+}
+/* ---------- Player's choice buttons ---------- */
+.equation {
+    flex-wrap: wrap;                 /* lets the buttons drop onto their own row */
+}
+
+.choice-buttons {
+    width: 100%;                     /* forces its own row under the equation */
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.choice-button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-family: var(--font-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.choice-yes {
+    background-color: var(--color-primary);
+}
+
+.choice-no {
+    background-color: var(--color-accent);
+}
+
+.choice-button:hover:not(:disabled) {
+    border-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+.choice-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.choice-button:focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
+}
+
+/* Greyed out until two cards are flipped */
+.choice-button:disabled {
+    background-color: color-mix(in srgb, var(--color-neutral) 30%, white);
+    cursor: not-allowed;
+}
+
+/* ==========================================================
+   DESKTOP  (~1200px)
+   Matches the landscape sketch: cards on the left,
+   equation on the right.
+   ========================================================== */
+@media (min-width: 768px) {
+    body {
+        padding: var(--spacing-xl);
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 0;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .label-text {
+        font-size: 0.85rem;
+    }
+
+    .site-header {
+        grid-template-columns: 220px minmax(0, 1fr) 360px;
+        grid-template-areas:
+            "area title phone"
+            "area instructions phone";
+        gap: var(--spacing-sm) var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .title-block {
+        align-self: end;
+    }
+
+    .instructions ol {
+        font-size: 1rem;
+    }
+
+    /* Area code box */
+    .area-code-field {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .paren {
+        font-size: 2.5rem;
+    }
+
+    .area-code-input {
+        font-size: 1.75rem;
+    }
+
+    /* Phone display */
+    .phone-output {
+        min-height: 4.5rem;
+        font-size: 1.5rem;
+        gap: 0.35rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .hash {
+        font-size: 2rem;
+    }
+
+    /* Game: board left, equation right */
+    .game {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-xl);
+    }
+
+    .board {
+        flex: 1;
+        gap: var(--spacing-sm);
+        max-width: 720px;
+    }
+
+    .card-back {
+        font-size: 3.5rem;
+    }
+
+    .equation {
+        flex: 0 0 260px;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .equation-slot {
+        min-width: 11rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .slot-value {
+        font-size: 2rem;
+    }
+
+    .operator {
+        font-size: 2.25rem;
+    }
+
+    .sum-box {
+        width: 6.5rem;
+        height: 6.5rem;
+        font-size: 3.5rem;
+    }
+        .choice-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 11rem;
+    }
+}
+
+/* ---------- Accessibility: respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .card-inner,
+    .card-front {
+        transition: none;
+    }
+}

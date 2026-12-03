@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Dial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barrio&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER: area code input | title + instructions | phone number display -->
+        <header class="site-header">
+
+            <div class="area-code">
+                <label for="area-code-input" class="label-text">Type your area code</label>
+                <div class="area-code-field">
+                    <span aria-hidden="true" class="paren">(</span>
+                    <input
+                        id="area-code-input"
+                        class="area-code-input"
+                        type="text"
+                        inputmode="numeric"
+                        pattern="[0-9]{3}"
+                        maxlength="3"
+                        placeholder="___"
+                        autocomplete="off">
+                    <span aria-hidden="true" class="paren">)</span>
+                </div>
+            </div>
+
+            <div class="title-block">
+                <h1>Memory <span class="title-break">Dial</span></h1>
+            </div>
+
+            <div class="phone-display">
+                <p class="label-text" id="phone-label">Guess the rest!</p>
+                <output class="phone-output" aria-labelledby="phone-label">
+                    <span class="hash" aria-hidden="true">#</span>
+                    <span class="digit-slot" data-slot="1"></span>
+                    <span class="digit-slot" data-slot="2"></span>
+                    <span class="digit-slot" data-slot="3"></span>
+                    <span class="dash" aria-hidden="true">-</span>
+                    <span class="digit-slot" data-slot="4"></span>
+                    <span class="digit-slot" data-slot="5"></span>
+                    <span class="digit-slot" data-slot="6"></span>
+                    <span class="digit-slot" data-slot="7"></span>
+                </output>
+            </div>
+
+            <section class="instructions" aria-labelledby="instructions-heading">
+                <h2 id="instructions-heading">Instructions:</h2>
+             <ol>
+    <li>Type your area code in the box.</li>
+    <li>Flip two cards at a time.</li>
+    <li>Add the two numbers together to get a possible match.</li>
+    <li>You decide: if the sum is the next digit of your phone number, press "Yes, use it" and the cards stay up.</li>
+    <li>If it's not, press "No, flip back" and the cards flip over. Fill in your number in order!"</li>
+        </ol>
+            </section>
+        </header>
+
+        <!-- MAIN: 12 cards + the card 1 + card 2 = sum equation -->
+        <main class="game">
+
+            <section class="board" aria-label="Memory cards">
+                <!-- Each card is a button. Add .is-flipped to show the number, .is-matched when kept. -->
+                <button class="card" type="button" data-value="3" aria-label="Card 1, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">3</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="0" aria-label="Card 2, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">0</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="5" aria-label="Card 3, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">5</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="1" aria-label="Card 4, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">1</span>
+                    </span>
+                </button>
+
+                <button class="card" type="button" data-value="4" aria-label="Card 5, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">4</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="2" aria-label="Card 6, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">2</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="1" aria-label="Card 7, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">1</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="5" aria-label="Card 8, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">5</span>
+                    </span>
+                </button>
+
+                <button class="card" type="button" data-value="0" aria-label="Card 9, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">0</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="4" aria-label="Card 10, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">4</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="2" aria-label="Card 11, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">2</span>
+                    </span>
+                </button>
+                <button class="card" type="button" data-value="3" aria-label="Card 12, face down">
+                    <span class="card-inner">
+                        <span class="card-face card-front"></span>
+                        <span class="card-face card-back">3</span>
+                    </span>
+                </button>
+            </section>
+
+            <aside class="equation" aria-label="Your current flip">
+                <div class="equation-inputs">
+                    <div class="equation-slot" id="card-one-slot">
+                        <span class="label-text">Card 1</span>
+                        <span class="slot-value"></span>
+                    </div>
+                    <span class="operator" aria-hidden="true">+</span>
+                    <div class="equation-slot" id="card-two-slot">
+                        <span class="label-text">Card 2</span>
+                        <span class="slot-value"></span>
+                    </div>
+                </div>
+                <span class="operator equals" aria-hidden="true">=</span>
+                <output class="sum-box" aria-label="Sum of the two cards"></output>
+<div class="choice-buttons">
+    <button type="button" id="keep-button" class="choice-button choice-yes" disabled>Yes, use it</button>
+    <button type="button" id="flip-back-button" class="choice-button choice-no" disabled>No, flip back</button>
+</div>
+            </aside>
+
+        </main>
+    </div>
+</body>
+</html>
