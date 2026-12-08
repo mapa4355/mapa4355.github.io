@@ -41,5 +41,25 @@ function DissolveCard(card) {
         });
     });
 
-    
-  
+    function showSum() {//showing sum from chosen cards
+        const x = Number(firstCardValue.getAttribute('data-value'));//top box
+        const y = Number(secondCardValue.getAttribute('data-value'));//bottom box
+        sum = x + y;
+        sumBox.textContent = sum;
+
+        keepButton.disabled = false;
+        dissolveBackButton.disabled = false;
+    }
+
+    function resetFlip() {//prompts for yes and no when input is entered
+        dissolveBack(firstCardValue);
+        dissolveBack(secondCardValue);
+        firstCardValue = null;
+        secondCardValue = null;
+        cardOneValue.textContent = '';
+        cardTwoValue.textContent = '';
+        sumBox.textContent = '';
+        keepButton.disabled = true;
+        dissolveBackButton.disabled = true;
+    }
+
