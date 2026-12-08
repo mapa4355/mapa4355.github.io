@@ -51,7 +51,7 @@ function dissolveCard(card) {
         dissolveBackButton.disabled = false;
     }
 //dissolve cards back 
-    function resetFlip() {//prompts for yes and no when input is entered
+    function resetFlip() { 
         dissolveBack(firstCardValue);
         dissolveBack(secondCardValue);
         firstCardValue = null;
