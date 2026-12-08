@@ -17,18 +17,18 @@ let digitsFilled = 0;
 let sum = 0;
 
 
-function DissolveCard(card) {
-        card.classList.add('is-dissolve');
+function dissolveCard(card) {
+        card.classList.add('is-dissolved');
     }   
     function dissolveBack(card) {
-        card.classList.remove('is-dissolve');
+        card.classList.remove('is-dissolved');
     }
     cards.forEach(function(card){
         card.addEventListener('click', function () {
             if (secondCardValue !== null) return; 
-            if (card===firstCardValue) return;
+            if (card === firstCardValue) return;
 
-            DissolveCard(card);
+            dissolveCard(card);
             const value = card.getAttribute('data-value');
             if (firstCardValue === null) {
                 firstCardValue = card;
@@ -50,7 +50,7 @@ function DissolveCard(card) {
         keepButton.disabled = false;
         dissolveBackButton.disabled = false;
     }
-
+//dissolve cards back 
     function resetFlip() {//prompts for yes and no when input is entered
         dissolveBack(firstCardValue);
         dissolveBack(secondCardValue);
@@ -63,12 +63,25 @@ function DissolveCard(card) {
         dissolveBackButton.disabled = true;
     }
 
-
+    function showResult() {
+        let digits = '';
+        digitSlots.forEach(function (slot) {
+            digits = digits + slot.textContent;
+        });
+       let areaCode = input.value;
+       if(areaCode === '') {
+        areaCode = `___`;
+         }
+         finalNumber.textContent =
+         `(` + areaCode + `) ` + digits.slice(0, 3) + `-` + digits.slice(3);
+         
+         modal.classList.add(`is-open`);
+    }
 keepButton.addEventListener('click', function () { //when keep button is pressed check if digits are filled and show result
     if (digitsFilled === 7) {
 resetFlip();
 showResult();
-return
+return;
     }
     digitSlots[digitsFilled].textContent = sum;
     digitsFilled = digitsFilled + 1;
@@ -76,4 +89,8 @@ return
     if (digitsFilled === 7) {
         showResult();
     }
+});
+
+dissolveBackButton.addEventListener('click', function () {
+    resetFlip();
 });
