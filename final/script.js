@@ -95,22 +95,6 @@ dissolveBackButton.addEventListener(`click`, function () {
     resetFlip();
 });
 
-function showResult() {
-    let digits = '';
-    digitSlots.forEach(function (slot) {
-        digits = digits + slot.textContent;
-    });
-
-    let areaCode = input.value;
-    if(areaCode === '') {
-        areaCode = `___`;
-    }
-    finalNumber.textContent =
-        `(` + areaCode + `) ` + digits.slice(0, 3) + `-` + digits.slice(3);
-
-    modal.classList.add(`is-open`);
-}
-
 thanksButton.addEventListener(`click`, function () {
     modal.classList.remove(`is-open`);
 
