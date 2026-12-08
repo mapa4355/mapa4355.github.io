@@ -77,7 +77,7 @@ function dissolveCard(card) {
          
          modal.classList.add(`is-open`);
     }
-keepButton.addEventListener('click', function () { //when keep button is pressed check if digits are filled and show result
+keepButton.addEventListener(`click`, function () { //when keep button is pressed check if digits are filled and show result
     if (digitsFilled === 7) {
 resetFlip();
 showResult();
@@ -91,6 +91,36 @@ return;
     }
 });
 
-dissolveBackButton.addEventListener('click', function () {
+dissolveBackButton.addEventListener(`click`, function () {
     resetFlip();
+});
+
+function showResult() {
+    let digits = '';
+    digitSlots.forEach(function (slot) {
+        digits = digits + slot.textContent;
+    });
+
+    let areaCode = input.value;
+    if(areaCode === '') {
+        areaCode = `___`;
+    }
+    finalNumber.textContent =
+        `(` + areaCode + `) ` + digits.slice(0, 3) + `-` + digits.slice(3);
+
+    modal.classList.add(`is-open`);
+}
+
+thanksButton.addEventListener(`click`, function () {
+    modal.classList.remove(`is-open`);
+
+input.value = '';
+digitSlots.forEach(function (slot) {
+    slot.textContent = '';
+});
+digitsFilled = 0;
+});
+
+backToGameButton.addEventListener(`click`, function () {
+    modal.classList.remove(`is-open`);
 });
