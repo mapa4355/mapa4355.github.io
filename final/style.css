@@ -127,7 +127,6 @@ h2 {
 }
 
 .area-code-input {
-    width: 3.2ch;
     min-width: 0;
     font-family: var(--font-secondary);
     font-size: 1.1rem;
@@ -230,7 +229,6 @@ h2 {
     background: none;
     border: none;
     cursor: pointer;
-    perspective: 600px;
     font: inherit;
     border-radius: var(--radius-md);
 }
@@ -240,8 +238,7 @@ h2 {
     display: block;
     width: 100%;
     height: 100%;
-    transition: transform 0.5s ease;
-    transform-style: preserve-3d;
+    transition: transform 0.2s ease;
 }
 
 .card-face {
@@ -252,8 +249,7 @@ h2 {
     justify-content: center;
     border: 2px solid var(--color-neutral);
     border-radius: var(--radius-md);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    transition: opacity 0.6s ease, filter 0.6s ease;
 }
 
 /* Face-down side */
@@ -264,12 +260,13 @@ h2 {
         transparent 0 8px,
         color-mix(in srgb, white 12%, transparent) 8px 10px
     );
-    transition: background-color 0.3s ease;
+    transition: opacity 0.6s ease, filter 0.6s ease, background-color 0.3s ease;
 }
 
 /* Face-up side (the number) */
 .card-back {
-    transform: rotateY(180deg);
+    opacity: 0;                      /* hidden until the card dissolves open */
+    filter: blur(6px);
     background-color: white;
     color: var(--color-primary);
     font-family: var(--font-primary);
@@ -292,26 +289,16 @@ h2 {
     transform: scale(0.95);
 }
 
-/* STATE: flipped (add this class when the card is clicked) */
-.card.is-flipped .card-inner,
-.card.is-matched .card-inner {
-    transform: rotateY(180deg);
+/* STATE: revealed (add .is-dissolved when clicked): back face dissolves in, front dissolves out.
+   Remove .is-dissolved (after Yes OR No) and the card dissolves back to the blank cover. */
+.card.is-dissolved .card-front {
+    opacity: 0;
+    filter: blur(6px);
 }
 
-.card.is-flipped:active .card-inner,
-.card.is-matched:active .card-inner {
-    transform: rotateY(180deg) scale(0.95);
-}
-
-/* STATE: matched (card stays face up once it completed a digit) */
-.card.is-matched .card-back {
-    background-color: var(--color-secondary);
-    color: var(--color-text-dark);
-}
-
-.card.is-matched {
-    cursor: default;
-    pointer-events: none;
+.card.is-dissolved .card-back {
+    opacity: 1;
+    filter: blur(0);
 }
 
 /* ---------- Equation: card 1 + card 2 = sum ---------- */
@@ -376,17 +363,6 @@ h2 {
     color: var(--color-accent);
 }
 
-/* STATE: when the sum is correct / incorrect (toggle with JS later) */
-.sum-box.is-correct {
-    background-color: var(--color-secondary);
-    border-color: var(--color-neutral);
-    color: var(--color-text-dark);
-}
-
-.sum-box.is-wrong {
-    background-color: var(--color-accent);
-    color: var(--color-text-light);
-}
 /* ---------- Player's choice buttons ---------- */
 .equation {
     flex-wrap: wrap;                 /* lets the buttons drop onto their own row */
@@ -437,6 +413,94 @@ h2 {
 .choice-button:disabled {
     background-color: color-mix(in srgb, var(--color-neutral) 30%, white);
     cursor: not-allowed;
+}
+
+/* ==========================================================
+   RESULT POP-UP  (shows when the phone number is complete)
+   Add .is-open to .modal-overlay to show it, remove to hide it.
+   ========================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm);
+    background-color: color-mix(in srgb, var(--color-neutral) 70%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: 100%;
+    max-width: 26rem;
+    padding: var(--spacing-md) var(--spacing-sm);
+    background-color: white;
+    border: 2px solid var(--color-neutral);
+    border-top: 8px solid var(--color-secondary);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.modal h2 {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-accent);
+}
+
+.modal-number {
+    margin-bottom: var(--spacing-md);
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.modal-button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.modal-thanks {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.modal-back {
+    background-color: white;
+    color: var(--color-primary);
+}
+
+.modal-button:hover {
+    border-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+.modal-button:active {
+    transform: scale(0.95);
+}
+
+.modal-button:focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
 }
 
 /* ==========================================================
@@ -545,17 +609,27 @@ h2 {
         height: 6.5rem;
         font-size: 3.5rem;
     }
-        .choice-buttons {
+
+    .choice-buttons {
         flex-direction: column;
         align-items: stretch;
         max-width: 11rem;
+    }
+
+    .modal {
+        padding: var(--spacing-md);
+    }
+
+    .modal-number {
+        font-size: 2.75rem;
     }
 }
 
 /* ---------- Accessibility: respect reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .card-inner,
-    .card-front {
+    .card-face,
+    .modal-overlay {
         transition: none;
     }
 }

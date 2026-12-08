@@ -53,13 +53,13 @@
 
             <section class="instructions" aria-labelledby="instructions-heading">
                 <h2 id="instructions-heading">Instructions:</h2>
-             <ol>
-    <li>Type your area code in the box.</li>
-    <li>Flip two cards at a time.</li>
-    <li>Add the two numbers together to get a possible match.</li>
-    <li>You decide: if the sum is the next digit of your phone number, press "Yes, use it" and the cards stay up.</li>
-    <li>If it's not, press "No, flip back" and the cards flip over. Fill in your number in order!"</li>
-        </ol>
+                <ol>
+                    <li>Type your area code in the box.</li>
+                    <li>Flip two cards at a time.</li>
+                    <li>Add the two numbers together to get a possible match.</li>
+                    <li>You decide: if the sum is the next digit of your phone number, press "Yes, use it" and the number is added to your phone number.</li>
+                    <li>If it's not, press "No, flip back" and nothing is added. Either way, the cards fade back over so you can keep searching. Fill in your number in order!</li>
+                </ol>
             </section>
         </header>
 
@@ -67,8 +67,8 @@
         <main class="game">
 
             <section class="board" aria-label="Memory cards">
-                <!-- Each card is a button. Add .is-flipped to show the number, .is-matched when kept. -->
-                <button id="card1"class="card" type="button" data-value="3" aria-label="Card 1, face down">
+                <!-- Each card is a button. Add .is-dissolved to show the number. Remove it to dissolve back. -->
+                <button id="card1" class="card" type="button" data-value="3" aria-label="Card 1, face down">
                     <span class="card-inner">
                         <span class="card-face card-front"></span>
                         <span class="card-face card-back">3</span>
@@ -80,7 +80,7 @@
                         <span class="card-face card-back">0</span>
                     </span>
                 </button>
-                <button id="card3"class="card" type="button" data-value="5" aria-label="Card 3, face down">
+                <button id="card3" class="card" type="button" data-value="5" aria-label="Card 3, face down">
                     <span class="card-inner">
                         <span class="card-face card-front"></span>
                         <span class="card-face card-back">5</span>
@@ -99,7 +99,7 @@
                         <span class="card-face card-back">4</span>
                     </span>
                 </button>
-                <button id="card6"class="card" type="button" data-value="2" aria-label="Card 6, face down">
+                <button id="card6" class="card" type="button" data-value="2" aria-label="Card 6, face down">
                     <span class="card-inner">
                         <span class="card-face card-front"></span>
                         <span class="card-face card-back">2</span>
@@ -111,10 +111,11 @@
                         <span class="card-face card-back">1</span>
                     </span>
                 </button>
-                <button class="card" type="button" data-value="5" aria-label="Card 8, face down">
+                <!-- Card 8 changed from 5 to 1: board now has three 1s and one 5 -->
+                <button class="card" type="button" data-value="1" aria-label="Card 8, face down">
                     <span class="card-inner">
                         <span class="card-face card-front"></span>
-                        <span class="card-face card-back">5</span>
+                        <span class="card-face card-back">1</span>
                     </span>
                 </button>
 
@@ -148,23 +149,38 @@
                 <div class="equation-inputs">
                     <div class="equation-slot" id="card-one-slot">
                         <span class="label-text">Card 1</span>
-                        <span class="slot-value"></span>
+                        <span class="slot-value" id="card-one-value"></span>
                     </div>
                     <span class="operator" aria-hidden="true">+</span>
                     <div class="equation-slot" id="card-two-slot">
                         <span class="label-text">Card 2</span>
-                        <span class="slot-value"></span>
+                        <span class="slot-value" id="card-two-value"></span>
                     </div>
                 </div>
                 <span class="operator equals" aria-hidden="true">=</span>
-                <output class="sum-box" aria-label="Sum of the two cards"></output>
-<div class="choice-buttons">
-    <button type="button" id="keep-button" class="choice-button choice-yes" disabled>Yes, use it</button>
-    <button type="button" id="flip-back-button" class="choice-button choice-no" disabled>No, flip back</button>
-</div>
+                <output class="sum-box" id="sum-box" aria-label="Sum of the two cards"></output>
+
+                <div class="choice-buttons">
+                    <button type="button" id="keep-button" class="choice-button choice-yes" disabled>Yes, use it</button>
+                    <button type="button" id="dissolve-back-button" class="choice-button choice-no" disabled>No, flip back</button>
+                </div>
             </aside>
 
         </main>
     </div>
+
+    <!-- RESULT POP-UP: add .is-open to .modal-overlay with JS when all 7 digits are filled in -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <h2 id="modal-title">Here is your phone number:</h2>
+            <p class="modal-number" id="final-number">(000) 000-0000</p>
+            <div class="modal-actions">
+                <button type="button" id="thanks-button" class="modal-button modal-thanks">Thanks!</button>
+                <button type="button" id="back-to-game-button" class="modal-button modal-back">Go back to game screen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
