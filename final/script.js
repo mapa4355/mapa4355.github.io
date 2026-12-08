@@ -63,3 +63,17 @@ function DissolveCard(card) {
         dissolveBackButton.disabled = true;
     }
 
+
+keepButton.addEventListener('click', function () { //when keep button is pressed check if digits are filled and show result
+    if (digitsFilled === 7) {
+resetFlip();
+showResult();
+return
+    }
+    digitSlots[digitsFilled].textContent = sum;
+    digitsFilled = digitsFilled + 1;
+    resetFlip();
+    if (digitsFilled === 7) {
+        showResult();
+    }
+});
