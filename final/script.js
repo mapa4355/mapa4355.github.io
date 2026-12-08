@@ -14,8 +14,7 @@ const backToGameButton = document.getElementById('back-to-game-button');
 let firstCardValue = null;
 let secondCardValue = null;
 let digitsFilled = 0;
-let phoneDigits = '';
-let locked= false;
+let sum = 0;
 
 
 function DissolveCard(card) {
@@ -24,27 +23,23 @@ function DissolveCard(card) {
     function dissolveBack(card) {
         card.classList.remove('is-dissolve');
     }
-    cards.forEach(card => {
-        card.addEventListener('click', () => {
-            if (locked) return; 
+    cards.forEach(function(card){
+        card.addEventListener('click', function () {
+            if (secondCardValue !== null) return; 
+            if (card===firstCardValue) return;
+
             DissolveCard(card);
             const value = card.getAttribute('data-value');
             if (firstCardValue === null) {
-                firstCardValue = value;
+                firstCardValue = card;
                 cardOneValue.textContent = value;
-                keepButton.disabled = false;
-                dissolveBackButton.disabled = false;
-            } else if (secondCardValue === null) {
-                secondCardValue = value;
+            } else {
+                secondCardValue = card;
                 cardTwoValue.textContent = value;
-                keepButton.disabled = true; 
-                dissolveBackButton.disabled = true; 
-                equation();
+                showSum();
             }
-            equation 
         });
     });
-
 
     
   
